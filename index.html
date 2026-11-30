@@ -2,13 +2,93 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8">
-  <title>Nukem-Machine – Projektová prezentace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nukem-Machine – Projektová prezentace & Video</title>
   <style>
-    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #111; }
-    iframe { width: 100%; height: 100%; border: none; }
+    * { box-sizing: border-box; }
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #111;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .bar {
+      height: 46px;
+      background: #1c1c1e;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      border-bottom: 1px solid #333;
+    }
+    .title {
+      color: #e5e5e7;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+    button {
+      background: #2c2c2e;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: background 0.15s;
+    }
+    button:hover {
+      background: #3a3a3c;
+    }
+    button.active {
+      background: #2ea043;
+      border-color: #2ea043;
+    }
+    iframe {
+      width: 100%;
+      height: calc(100% - 46px);
+      border: none;
+      display: none;
+    }
+    iframe.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <iframe src="prezentace.pdf"></iframe>
+  <div class="bar">
+    <div class="title">Nukem-Machine (1999) – IronVault</div>
+    <div class="controls">
+      <button id="btn-pdf" class="active" onclick="showTab('pdf')">Prezentace (PDF)</button>
+      <button id="btn-vid" onclick="showTab('vid')">Video ukázka</button>
+    </div>
+  </div>
+
+  <iframe id="pdf" class="visible" src="prezentace.pdf"></iframe>
+  <iframe id="vid" src="https://youtube.com" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+  <script>
+    function showTab(type) {
+      const pdfFrame = document.getElementById('pdf');
+      const vidFrame = document.getElementById('vid');
+      const btnPdf = document.getElementById('btn-pdf');
+      const btnVid = document.getElementById('btn-vid');
+
+      pdfFrame.classList.toggle('visible', type === 'pdf');
+      vidFrame.classList.toggle('visible', type === 'vid');
+      btnPdf.classList.toggle('active', type === 'pdf');
+      btnVid.classList.toggle('active', type === 'vid');
+
+      if (type !== 'vid') {
+        vidFrame.src = vidFrame.src;
+      }
+    }
+  </script>
 </body>
 </html>
